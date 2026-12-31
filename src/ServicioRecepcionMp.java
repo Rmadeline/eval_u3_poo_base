@@ -22,8 +22,8 @@ public class ServicioRecepcionMp {
         }
         try {
             validador.validar(detalle);
-            recepcion.agregarDetalle(detalle); // AJUSTAR al metodo real de Recepcion
-            notificador.notificar(detalle);    // AJUSTAR a la firma real de NotificadorRecepcion
+            recepcion.agregarDetalle(detalle);
+            notificador.notificar("Lote registrado: " + detalle);
             return true;
         } catch (PesoFueraDeRangoException excepcionRango) {
             System.out.println("Error de rango: " + excepcionRango.getMessage());
@@ -31,6 +31,10 @@ public class ServicioRecepcionMp {
         } catch (DatosRecepcionInvalidosException excepcionDatos) {
             System.out.println("Datos invalidos: " + excepcionDatos.getMessage());
             return false;
+        } catch (RecepcionMpException excepcionRecepcion) {
+            System.out.println("Error de recepcion: " + excepcionRecepcion.getMessage());
+            return false;
         }
     }
 }
+
