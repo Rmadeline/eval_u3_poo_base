@@ -1,0 +1,9 @@
+﻿{
+  "hooks": [
+    {
+      "event": "before_save",
+      "matcher": "src/**/*.java",
+      "command": "python .agents/validar_java_hook.py"
+    }
+  ]
+}
