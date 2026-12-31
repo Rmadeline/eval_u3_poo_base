@@ -4,3 +4,4 @@ public class NotificadorConsola implements NotificadorRecepcion {
         System.out.println("Notificacion: " + mensaje);
     }
 }
+
